@@ -258,17 +258,17 @@ export default function AboutPage() {
                 <img
                   className="fg f-c"
                   alt="Hooded figure with a glowing halo"
-                  src="/assets/about/figure_center.webp"
+                  src="/about-figures/figure_center.webp"
                 />
                 <img
                   className="fg f-l"
                   alt="Blazer turning into holographic circuitry"
-                  src="/assets/about/figure_left.webp"
+                  src="/about-figures/figure_left.webp"
                 />
                 <img
                   className="fg f-r"
                   alt="Figure in a veil with a circuit visor"
-                  src="/assets/about/figure_right.webp"
+                  src="/about-figures/figure_right.webp"
                 />
               </div>
             </div>

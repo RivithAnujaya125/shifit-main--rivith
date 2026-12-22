@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
   ArrowUpRight, 
-  Play, 
-  X, 
   Volume2, 
   VolumeX, 
   Code2, 
@@ -52,7 +50,6 @@ export default function HomePage() {
     description: 'Digital agency specializing in custom software development, web engineering, UI/UX design, branding, AI automation, and IT consulting.',
     canonicalPath: '/',
   });
-  const [showreelOpen, setShowreelOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
@@ -208,18 +205,6 @@ export default function HomePage() {
                 <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
-
-              {/* Watch Showreel (Dark Glass Pill with Subtle Gradient Border) */}
-              <button
-                type="button"
-                onClick={() => setShowreelOpen(true)}
-                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-dark-900/70 hover:bg-dark-900/90 border border-white/20 hover:border-purple-500/50 backdrop-blur-md shadow-lg transition-all transform hover:scale-105 active:scale-95 cursor-pointer text-center"
-              >
-                <div className="w-4 h-4 rounded-full flex items-center justify-center text-white">
-                  <Play className="w-3 h-3 fill-current ml-0.5" />
-                </div>
-                <span>Watch Showreel</span>
-              </button>
             </div>
 
             {/* Mobile-Only Robotic Girl Showcase (Cleanly positioned below buttons without overlay collision) */}
@@ -228,6 +213,8 @@ export default function HomePage() {
                 <div className="relative w-[210px] sm:w-[250px] animate-cyborg-float select-none">
                   <img
                     src="/robotic_girl.webp"
+                    srcSet="/robotic_girl-640.webp 640w, /robotic_girl-1200.webp 1200w"
+                    sizes="(min-width: 640px) 250px, 210px"
                     alt="SHIFIT LABS Autonomous AI Cyborg"
                     loading="eager"
                     fetchPriority="high"
@@ -274,6 +261,8 @@ export default function HomePage() {
 
                 <img
                   src="/robotic_girl.webp"
+                  srcSet="/robotic_girl-640.webp 640w, /robotic_girl-1200.webp 1200w"
+                  sizes="(min-width: 1536px) 600px, (min-width: 1280px) 550px, (min-width: 1024px) 490px, (min-width: 768px) 430px, 360px"
                   alt="SHIFIT LABS Autonomous AI Cyborg"
                   loading="eager"
                   fetchPriority="high"
@@ -398,46 +387,8 @@ export default function HomePage() {
           4. THE 3D INNOVATION LABORATORY (PRE-FOOTER GRAND SHOWCASE)
           ======================================================== */}
       <React.Suspense fallback={<div className="h-96 bg-dark-950" />}>
-        <CinematicHeroSection onOpenShowreel={() => setShowreelOpen(true)} />
+        <CinematicHeroSection />
       </React.Suspense>
-
-      {/* ========================================================
-          5. SHOWREEL VIDEO MODAL
-          ======================================================== */}
-      {showreelOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-950/90 backdrop-blur-2xl animate-in fade-in duration-200">
-          <div className="relative w-full max-w-4xl bg-dark-900 border border-white/20 rounded-3xl overflow-hidden shadow-2xl shadow-black">
-            <div className="p-4 sm:p-6 border-b border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-400"></span>
-                <span className="font-square font-bold text-white text-base">
-                  SHIFIT LABS &bull; Official Showreel
-                </span>
-              </div>
-              <button
-                onClick={() => setShowreelOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
-                aria-label="Close Showreel"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="aspect-video bg-black flex items-center justify-center">
-              <video
-                controls
-                autoPlay
-                preload="none"
-                className="w-full h-full object-cover"
-              >
-                <source src={buildVideoUrl('showreelVideo', 1280)} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-              <p className="sr-only">SHIFIT LABS official showreel video.</p>
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );

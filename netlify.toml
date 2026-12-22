@@ -141,3 +141,8 @@
   for = "/partners/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/about-figures/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
