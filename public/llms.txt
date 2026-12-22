@@ -1,0 +1,12 @@
+# SHIFIT LABS
+
+> Official website of SHIFIT LABS — Digital agency specializing in custom software development, web engineering, UI/UX design, branding, AI automation, and IT consulting.
+
+## Services
+
+- Software Development
+- Website Development
+- UI/UX & Product Design
+- Branding & Visual Identity
+- AI & Automation
+- Video & Motion Graphics
